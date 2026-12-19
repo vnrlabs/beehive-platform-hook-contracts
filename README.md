@@ -4,13 +4,13 @@ The `vnrlabs/platform-hook-contracts` Composer library targets PHP 8.5 and uses 
 
 ## Installation and checks
 
-In a monorepo development host, declare both package directories as Composer path repositories. Map their development versions to `1.x-dev` and explicitly allow those versions in the host while the libraries are untagged. The [consumer check](tests/install-consumer.sh) shows the complete manifest.
+In a local development host, declare both package directories as Composer path repositories. Map their development versions to `1.x-dev` and explicitly allow those versions in the host while the libraries are untagged. The [consumer check](tests/install-consumer.sh) shows the complete manifest.
 
 From the package directory on PHP 8.5, run:
 
 ```sh
 composer validate --strict --no-check-lock
-composer test
+composer --working-dir=tests/ci test
 ```
 
 The script verifies the runtime dependency graph and runs the [plain PHP publisher](tests/Fixtures/plain-php-publisher.php) with two fixture dispatchers before installing PHPUnit. The package owns no configuration, routes, permissions or persistent data. Renderer integrations can register `lang/` under the `platform-hook-contracts` translation namespace. The package ships an English exception catalog.
@@ -39,3 +39,7 @@ Exclude credentials, passwords, tokens and hashes from context, arguments, and f
 ## Runtime handoff
 
 BRD 04 owns Laravel dispatch, host context defaults, handler discovery and execution. The standalone publisher and normative tests use fixtures only. Production registry, schema, policy reducers, and credential handling are outside the neutral package.
+
+## Standalone CI
+
+Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.

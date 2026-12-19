@@ -11,14 +11,14 @@ echo json_encode([
     "name" => "example/hook-consumer",
     "repositories" => [
         ["type" => "path", "url" => $package, "options" => ["versions" => ["vnrlabs/platform-hook-contracts" => "1.x-dev"]]],
-        ["type" => "path", "url" => dirname($package)."/platform-contracts", "options" => ["versions" => ["vnrlabs/platform-contracts" => "1.x-dev"]]],
+        ["type" => "path", "url" => $argv[2]."/platform-contracts", "options" => ["versions" => ["vnrlabs/platform-contracts" => "1.x-dev"]]],
     ],
     "require" => ["vnrlabs/platform-hook-contracts" => "^1.0"],
     "minimum-stability" => "dev",
     "prefer-stable" => true,
     "require-dev" => $manifest["require-dev"],
 ], JSON_THROW_ON_ERROR);
-' "$package_dir" >composer.json
+' "$package_dir" "${BEEHIVE_TEST_DEPENDENCIES:?Run composer --working-dir=tests/ci test or point BEEHIVE_TEST_DEPENDENCIES to staged checkouts}" >composer.json
 
 composer install --no-dev --no-interaction --no-progress
 php <<'PHP'
