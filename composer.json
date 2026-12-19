@@ -1,0 +1,21 @@
+{
+    "name": "vnrlabs/platform-hook-contracts",
+    "description": "Framework-neutral lifecycle hook contracts for Beehive packages.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "~8.5.0",
+        "vnrlabs/platform-contracts": "^1.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5.12"
+    },
+    "autoload": {
+        "psr-4": {
+            "VnrLabs\\Beehive\\PlatformHookContracts\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "sh tests/install-consumer.sh"
+    }
+}
