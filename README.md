@@ -10,7 +10,7 @@ From the package directory on PHP 8.5, run:
 
 ```sh
 composer validate --strict --no-check-lock
-composer --working-dir=tests/ci test
+composer test
 ```
 
 The script verifies the runtime dependency graph and runs the [plain PHP publisher](tests/Fixtures/plain-php-publisher.php) with two fixture dispatchers before installing PHPUnit. The package owns no configuration, routes, permissions or persistent data. Renderer integrations can register `lang/` under the `platform-hook-contracts` translation namespace. The package ships an English exception catalog.
@@ -42,4 +42,4 @@ BRD 04 owns Laravel dispatch, host context defaults, handler discovery and execu
 
 ## Standalone CI
 
-Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
+Run `composer test` with PHP 8.5, Git and Composer. The fixture installs Hook Contracts from the checkout and resolves Platform Contracts from public Packagist. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
